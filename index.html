@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Flags Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .tables-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .table-section {
+            flex: 1;
+            min-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .flag-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flag-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Visual Effects */
+        @keyframes glowEffect {
+            0% { filter: hue-rotate(0deg) saturate(1); box-shadow: none; }
+            25% { filter: hue-rotate(60deg) saturate(1.5); box-shadow: 0 0 20px currentColor; }
+            50% { filter: hue-rotate(120deg) saturate(2); box-shadow: 0 0 30px currentColor; }
+            75% { filter: hue-rotate(180deg) saturate(1.5); box-shadow: 0 0 20px currentColor; }
+            100% { filter: hue-rotate(240deg) saturate(1); box-shadow: none; }
+        }
+
+        .glowing {
+            animation: glowEffect 2s ease-in-out;
+        }
+
+        /* Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background: #ff6b6b;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .audio-btn:hover {
+            background: #ff5252;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tables-container {
+                flex-direction: column;
+            }
+            
+            .table-section {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Flags Analysis</h1>
+        
+        <div class="tables-container">
+            <!-- Green Flags Table -->
+            <div class="table-section">
+                <h2 class="section-title">Green Flags</h2>
+                <table id="greenFlagsTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="flag-item" data-text="3 Month Rule Move On" data-image="move-on.jpg">
+                            <td>3 Month Rule Move On</td>
+                            <td>90</td>
+                        </tr>
+                        <tr class="flag-item" data-text="Polygamy Girlfriends" data-image="polygamy.jpg">
+                            <td>Polygamy Girlfriends</td>
+                            <td>4 Ber Months</td>
+                        </tr>
+                        <tr class="flag-item" data-text="4 Ber Months Of Santa Claus" data-image="santa.jpg">
+                            <td>4 Ber Months Of Santa Claus</td>
+                            <td>120</td>
+                        </tr>
+                        <tr class="flag-item" data-text="Third Party Girlfriends Relationships" data-image="third-party.jpg">
+                            <td>Third Party Girlfriends Relationships</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="1 Year Bagong Taon Bagong Ex Move On" data-image="new-year.jpg">
+                            <td>1 Year Bagong Taon Bagong Ex Move On</td>
+                            <td>365</td>
+                        </tr>
+                        <tr class="flag-item" data-text="Jowas Babaero Slots Loyal Sa Casino Era" data-image="casino.jpg">
+                            <td>Jowas Babaero Slots Loyal Sa Casino Era</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="Third Wheels" data-image="third-wheel.jpg">
+                            <td>Third Wheels</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="10 Year Itch Para Makalimutan Sina Ex" data-image="itch.jpg">
+                            <td>10 Year Itch Para Makalimutan Sina Ex</td>
+                            <td>3,650</td>
+                        </tr>
+                        <tr class="flag-item" data-text="Nakamove On Na Sa Ex Utak Ginamit Panalo Sa Rebound Relationships" data-image="rebound.jpg">
+                            <td>Nakamove On Na Sa Ex Utak Ginamit Panalo Sa Rebound Relationships</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Red Flags Table -->
+            <div class="table-section">
+                <h2 class="section-title">Red Flags</h2>
+                <table id="redFlagsTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="flag-item" data-text="3 Month Rule = Hindi makamove on 90 exes na may third parties" data-image="cant-move-on.jpg">
+                            <td>3 Month Rule = Hindi makamove on 90 exes na may third parties</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="4 Ghousting Ber Months Ni Santa nirape exes natin = 120 exes hindi makamove on" data-image="ghosting.jpg">
+                            <td>4 Ghousting Ber Months Ni Santa nirape exes natin = 120 exes hindi makamove on</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="1 Year Bagong Taon Pero Hindi makamove on kayna ex = 365 exes napabuntis sa iba" data-image="pregnant.jpg">
+                            <td>1 Year Bagong Taon Pero Hindi makamove on kayna ex = 365 exes napabuntis sa iba</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="7-10 Year Itch marriage = 3,650 red flags kung hindi ka mag-1 is to many sa polygamy" data-image="marriage-itch.jpg">
+                            <td>7-10 Year Itch marriage = 3,650 red flags kung hindi ka mag-1 is to many sa polygamy</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="ex parin sa ex monogamy at ex bigamy mauunahan ka nyan kung hindi ka makakamove on" data-image="monogamy.jpg">
+                            <td>ex parin sa ex monogamy at ex bigamy mauunahan ka nyan kung hindi ka makakamove on</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="kahit iiyak mo yan wasak ka gamitin mo 50/50 utak mapurol may mas better pa kayna ex" data-image="cry.jpg">
+                            <td>kahit iiyak mo yan wasak ka gamitin mo 50/50 utak mapurol may mas better pa kayna ex</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="kasi gusto nina third party yung concubinage hindi adultery kung lahat sila adultery wasak ka" data-image="concubine.jpg">
+                            <td>kasi gusto nina third party yung concubinage hindi adultery kung lahat sila adultery wasak ka</td>
+                            <td></td>
+                        </tr>
+                        <tr class="flag-item" data-text="mahalin mo sarili mo iwan si ex hanap agad iba utak era to polygamy na slots" data-image="self-love.jpg">
+                            <td>mahalin mo sarili mo iwan si ex hanap agad iba utak era to polygamy na slots</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-btn" onclick="toggleAudio()">Toggle Voice</button>
+        <button class="audio-btn" onclick="stopAllAudio()">Stop All</button>
+    </div>
+
+    <script>
+        // Audio context and speech synthesis setup
+        let audioContext;
+        let isAudioEnabled = false;
+
+        // Initialize audio context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Toggle audio state
+        function toggleAudio() {
+            isAudioEnabled = !isAudioEnabled;
+            if (isAudioEnabled && !audioContext) {
+                initAudio();
+            }
+        }
+
+        // Stop all audio
+        function stopAllAudio() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if (!isAudioEnabled) return;
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language setting
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            speechSynthesis.speak(utterance);
+        }
+
+        // Image modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        // Close modal when clicking X
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // Add click event listeners to all flag items
+        document.querySelectorAll('.flag-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                const imageUrl = `https://picsum.photos/seed/${text.replace(/\s+/g, '-').toLowerCase()}/800/600.jpg`;
+                
+                // Apply glowing effect
+                this.classList.add('glowing');
+                
+                // Show image after delay
+                setTimeout(() => {
+                    modalImg.src = imageUrl;
+                    modal.style.display = 'flex';
+                    
+                    // Speak text after image loads
+                    speakText(text);
+                }, 2000);
+                
+                // Remove glowing effect after animation completes
+                setTimeout(() => {
+                    this.classList.remove('glowing');
+                }, 2000);
+            });
+        });
+
+        // Preload some common images
+        const preloadedImages = [
+            'move-on.jpg',
+            'polygamy.jpg',
+            'santa.jpg',
+            'third-party.jpg',
+            'new-year.jpg',
+            'casino.jpg',
+            'third-wheel.jpg',
+            'itch.jpg',
+            'rebound.jpg'
+        ];
+
+        preloadedImages.forEach(img => {
+            const imgElement = new Image();
+            imgElement.src = `https://picsum.photos/seed/${img.split('.')[0]}/800/600.jpg`;
+        });
+    </script>
+</body>
+</html>
